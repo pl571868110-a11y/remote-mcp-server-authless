@@ -50,7 +50,7 @@ async function getShopifyAccessToken(): Promise<string> {
 	});
 	plRefresh = (async () => {
 		const res = await fetch(`https://${shop}/admin/oauth/access_token`, {
-			method: "POST", redirect: "error", signal: AbortSignal.timeout(12000),
+			method: "POST", redirect: "manual", signal: AbortSignal.timeout(12000),
 			headers: { "Content-Type": "application/x-www-form-urlencoded" }, body,
 		});
 		if (!res.ok) throw new Error(`Shopify PL token exchange HTTP ${res.status}`);
@@ -79,7 +79,7 @@ async function shopifyGraphql(query: string, variables: Record<string, unknown> 
 	for (let attempt = 0; attempt < 2; attempt++) {
 		const token = await getShopifyAccessToken();
 		const res = await fetch(`https://${shop}/admin/api/2026-07/graphql.json`, {
-			method: "POST", redirect: "error", signal: AbortSignal.timeout(20000),
+			method: "POST", redirect: "manual", signal: AbortSignal.timeout(20000),
 			headers: { "Content-Type": "application/json", "X-Shopify-Access-Token": token },
 			body: JSON.stringify({ query, variables }),
 		});
